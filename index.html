@@ -42,7 +42,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
 <h1>SIFT</h1>
 <p>A clean, fast browser that stays out of your RAM. Built in Rust, designed to feel light from the first click.</p>
 <div class="b"><a class="btn" href="#download">Download for Windows</a><a class="btn o" href="#why">Why it exists</a></div>
-<small>Version 0.1 · early release</small></div>
+<small>Windows x64 · early release</small></div>
 <canvas id="g" width="880" height="880" aria-label="Rotating wireframe globe"></canvas></header>
 
 <section id="why"><div class="w"><h2>Why Sift exists</h2>
@@ -64,10 +64,10 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
 </div></div></section>
 
 <section id="download"><div class="w"><h2>Download Sift</h2><p class="sub">Free for Windows 10 and 11 (64-bit). By downloading you agree to the <a href="#terms">Terms of Service</a>.</p>
-<div class="dl"><a class="btn" href="sift.exe" download>Download sift.exe &nbsp;·&nbsp; 0.7 MB</a>
-<div class="hash"><b>SHA-256 CHECKSUM</b>e41ae765ca885e3bb12c0431d72388dcc80be7258b8d79904d168104fa76e5e7</div>
-<p class="note"><b>Windows may show a SmartScreen warning.</b> Sift isn't code-signed yet, so Windows doesn't recognise it. Choose <b>More info → Run anyway</b>. To check your download is genuine, compare its SHA-256 hash (in PowerShell: <code>Get-FileHash sift.exe</code>) with the one above.</p>
-<p class="note">Updates are manual for now: download the newest version from this page and replace your old file.</p></div></div></section>
+<div class="dl"><a class="btn" href="Sift-Start.exe" download>Download Sift for Windows &nbsp;·&nbsp; 1.68 MiB</a>
+<div class="hash"><b>SHA-256 CHECKSUM</b>c0f5b9d1492374029f724221a2e44ded38d90eee95554bd87b3f6b9e8f5aebae</div>
+<p class="note"><b>Windows may show a SmartScreen warning.</b> Sift isn't code-signed yet, so Windows doesn't recognise it. Choose <b>More info → Run anyway</b>. To check your download is genuine, compare its SHA-256 hash (in PowerShell: <code>Get-FileHash Sift-Start.exe</code>) with the one above.</p>
+<p class="note">Open Sift-Start.exe to use launch updates. If a newer version is available, you can update and restart or keep using your installed version. Existing standalone users need this launcher once.</p></div></div></section>
 
 <section id="terms"><div class="w tos"><h2>Terms of Service</h2><p class="note">Last updated: 7 December 2026</p>
 <h3>1. Agreement</h3><p>These terms apply when you download or use Sift ("the Software"). By doing either, you agree to them. If you don't agree, don't use Sift.</p>
@@ -76,18 +76,18 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
 <ul><li>sell, rent or charge for Sift;</li><li>redistribute modified copies or pass them off as official;</li><li>remove or change notices or the Software's name;</li><li>reverse engineer Sift, except where the law gives you that right.</li></ul>
 <p>You may share a link to this page.</p>
 <h3>4. Privacy and your data</h3><p>Sift has no accounts and sends no usage data, analytics or crash reports to us. Your history, bookmarks, settings and downloads are stored on your own PC (in <code>%APPDATA%\Sift</code> and your Downloads folder). You can delete browsing data from the menu, or delete that folder at any time.</p>
-<p>When you browse, the websites you visit and your search engine (DuckDuckGo by default) receive your requests and handle them under their own privacy policies. Microsoft's WebView2 is a separate Microsoft component and may collect diagnostic data under Microsoft's own settings and terms.</p>
+<p>When you open the launcher, it contacts our Supabase release service to check for updates. When you browse, the websites you visit and your search engine (DuckDuckGo by default) receive your requests and handle them under their own privacy policies. Microsoft's WebView2 is a separate Microsoft component and may collect diagnostic data under Microsoft's own settings and terms.</p>
 <h3>5. Websites and third parties</h3><p>Sift shows content from third-party websites. We don't control, review or endorse that content and aren't responsible for it, for anything you download from the web, or for what any website does with your information.</p>
 <h3>6. Acceptable use</h3><p>Don't use Sift to break the law, to harm others or their devices, or to attack or interfere with any service. You are responsible for what you do with Sift.</p>
 <h3>7. No warranty</h3><p>Sift is provided "as is" and "as available", without warranties of any kind, whether express or implied, including fitness for a particular purpose, reliability, security or that it will be error-free. Use it at your own risk and keep your own backups. Sift is not a security product and does not guarantee protection from malicious websites.</p>
 <h3>8. Limitation of liability</h3><p>To the fullest extent the law allows, the creator of Sift is not liable for any loss or damage arising from your use of, or inability to use, the Software, including lost data, lost profits, or device damage. Nothing in these terms limits any liability that cannot be limited by law, or any consumer rights you have by law.</p>
-<h3>9. Updates and availability</h3><p>We may release, change or stop supporting versions of Sift at any time. Updates are not installed automatically.</p>
+<h3>9. Updates and availability</h3><p>We may release, change or stop supporting versions of Sift at any time. The launcher checks for a newer release when opened and installs it if you accept.</p>
 <h3>10. Trademarks</h3><p>Sift is independent and is not affiliated with or endorsed by Microsoft, Google, DuckDuckGo, Brave, Bing or any other company named on this site. Their names belong to their owners.</p>
 <h3>11. Changes to these terms</h3><p>We may update these terms. The date at the top shows the latest version. Continuing to use Sift after a change means you accept it.</p>
 <h3>12. Governing law</h3><p>These terms are governed by the laws of the <b>United Kingdom</b>.</p>
 <h3>13. Contact</h3><p>Questions about these terms: <b>billybaxtacuhh@gmail.com</b></p></div></section>
 
-<footer><div class="w"><span>© 2026 Sift</span><span>Built in Rust · <a href="#terms">Terms of Service</a></span></div></footer>
+<footer><div class="w"><span>© 2026 Sift</span><span>Built in Rust · <a href="#terms">Terms of Service</a> · <a href="staff.html">Staff</a></span></div></footer>
 
 <script>
 const c=document.getElementById('g'),x=c.getContext('2d'),S=c.width,R=S*.42,tilt=.62,ct=Math.cos(tilt),st=Math.sin(tilt);
