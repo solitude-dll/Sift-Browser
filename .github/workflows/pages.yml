@@ -1,0 +1,54 @@
+name: Publish Sift website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Sift-Start.exe, sift.exe]
+permissions: {}
+concurrency:
+  group: sift-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare website
+        env:
+          SITE_DATA: ${{ vars.SIFT_SITE }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil
+          out = pathlib.Path('site')
+          out.mkdir()
+          pages = json.loads(os.environ['SITE_DATA'])
+          digest = hashlib.sha256(pathlib.Path('Sift-Start.exe').read_bytes()).hexdigest()
+          for name in ('index.html', 'staff.html', 'download.js'):
+              data = pages[name]
+              if not data.strip(): raise ValueError('Missing ' + name)
+              if name == 'index.html':
+                  data, n = re.subn(r'(?<=<span id="checksum">)[a-f0-9]{64}(?=</span>)', digest, data)
+                  if n != 1: raise ValueError('Missing installer checksum')
+              (out / name).write_text(data, encoding='utf-8')
+          for name in ('Sift-Start.exe', 'sift.exe'):
+              shutil.copyfile(name, out / name)
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
