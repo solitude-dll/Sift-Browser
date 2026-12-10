@@ -50,12 +50,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
 <div class="steps">
 <div class="card"><div><h3>Browsers use too much memory</h3><p>Open a few tabs in a typical browser and it can take up gigabytes of RAM, slowing everything else down. Sift was built because that cost had become too high.</p></div></div>
 <div class="card"><div><h3>Use what Windows already has</h3><p>Sift doesn't ship its own browser engine. It uses the WebView2 component already built into Windows 10 and 11, so the app itself is tiny and idles at almost no CPU.</p></div></div>
-<div class="card"><div><h3>Only what you need</h3><p>Tabs, downloads, history, bookmarks and a clean menu. No accounts, no sync, no extras running in the background.</p></div></div>
+<div class="card"><div><h3>Only what you need</h3><p>Tabs, downloads, history, bookmarks and a clean menu. No accounts or sync.</p></div></div>
 </div></div></section>
 
 <section id="features"><div class="w"><h2>Built to stay out of the way</h2><p class="sub">A small feature set, done cleanly.</p>
 <div class="grid">
-<div class="card"><h3>Low memory</h3><p>No bundled engine and no background services. Sift only does work when you do.</p></div>
+<div class="card"><h3>Low memory</h3><p>No bundled engine and no background services. The update check sleeps between requests.</p></div>
 <div class="card"><h3>Private search by default</h3><p>DuckDuckGo out of the box. Switch to Google, Bing or Brave Search in Settings.</p></div>
 <div class="card"><h3>Everything stays local</h3><p>History, bookmarks and settings are saved on your PC. Sift has no analytics and no accounts.</p></div>
 <div class="card"><h3>Keyboard first</h3><p>Ctrl+T, Ctrl+W, Ctrl+H, Ctrl+J, Ctrl+D, Ctrl+L and more all work as you expect.</p></div>
@@ -64,10 +64,11 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
 </div></div></section>
 
 <section id="download"><div class="w"><h2>Download Sift</h2><p class="sub">Free for Windows 10 and 11 (64-bit). By downloading you agree to the <a href="#terms">Terms of Service</a>.</p>
-<div class="dl"><a class="btn" href="Sift-Start.exe" download>Download Sift for Windows &nbsp;·&nbsp; 1.68 MiB</a>
-<div class="hash"><b>SHA-256 CHECKSUM</b>c0f5b9d1492374029f724221a2e44ded38d90eee95554bd87b3f6b9e8f5aebae</div>
-<p class="note"><b>Windows may show a SmartScreen warning.</b> Sift isn't code-signed yet, so Windows doesn't recognise it. Choose <b>More info → Run anyway</b>. To check your download is genuine, compare its SHA-256 hash (in PowerShell: <code>Get-FileHash Sift-Start.exe</code>) with the one above.</p>
-<p class="note">Open Sift-Start.exe to use launch updates. If a newer version is available, you can update and restart or keep using your installed version. Existing standalone users need this launcher once.</p></div></div></section>
+<div class="dl"><a class="btn" id="download-release" href="Sift-Start.exe" download="Sift-Start.exe">Download Sift for Windows</a>
+<p class="note" id="download-info" role="status">The launcher installs the latest release when opened.</p>
+<div class="hash"><b>SHA-256 CHECKSUM</b><span id="checksum">0f2eb757357bf6b0bd2555dcb2cffeefd01872604e65c2dd382a05cf36547f22</span></div>
+<p class="note">Windows may ask for confirmation because Sift is unsigned. You can compare your download with the checksum above using Get-FileHash in PowerShell.</p>
+<p class="note">Sift installs required updates on launch. While browsing, it checks about once a minute and gives you 30 seconds to save your work before restarting.</p></div></div></section>
 
 <section id="terms"><div class="w tos"><h2>Terms of Service</h2><p class="note">Last updated: 7 December 2026</p>
 <h3>1. Agreement</h3><p>These terms apply when you download or use Sift ("the Software"). By doing either, you agree to them. If you don't agree, don't use Sift.</p>
@@ -76,12 +77,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
 <ul><li>sell, rent or charge for Sift;</li><li>redistribute modified copies or pass them off as official;</li><li>remove or change notices or the Software's name;</li><li>reverse engineer Sift, except where the law gives you that right.</li></ul>
 <p>You may share a link to this page.</p>
 <h3>4. Privacy and your data</h3><p>Sift has no accounts and sends no usage data, analytics or crash reports to us. Your history, bookmarks, settings and downloads are stored on your own PC (in <code>%APPDATA%\Sift</code> and your Downloads folder). You can delete browsing data from the menu, or delete that folder at any time.</p>
-<p>When you open the launcher, it contacts our Supabase release service to check for updates. When you browse, the websites you visit and your search engine (DuckDuckGo by default) receive your requests and handle them under their own privacy policies. Microsoft's WebView2 is a separate Microsoft component and may collect diagnostic data under Microsoft's own settings and terms.</p>
+<p>At launch and about once a minute while Sift is open, it contacts our Supabase release service to check for updates. When you browse, the websites you visit and your search engine (DuckDuckGo by default) receive your requests and handle them under their own privacy policies. Microsoft's WebView2 is a separate Microsoft component and may collect diagnostic data under Microsoft's own settings and terms.</p>
 <h3>5. Websites and third parties</h3><p>Sift shows content from third-party websites. We don't control, review or endorse that content and aren't responsible for it, for anything you download from the web, or for what any website does with your information.</p>
 <h3>6. Acceptable use</h3><p>Don't use Sift to break the law, to harm others or their devices, or to attack or interfere with any service. You are responsible for what you do with Sift.</p>
 <h3>7. No warranty</h3><p>Sift is provided "as is" and "as available", without warranties of any kind, whether express or implied, including fitness for a particular purpose, reliability, security or that it will be error-free. Use it at your own risk and keep your own backups. Sift is not a security product and does not guarantee protection from malicious websites.</p>
 <h3>8. Limitation of liability</h3><p>To the fullest extent the law allows, the creator of Sift is not liable for any loss or damage arising from your use of, or inability to use, the Software, including lost data, lost profits, or device damage. Nothing in these terms limits any liability that cannot be limited by law, or any consumer rights you have by law.</p>
-<h3>9. Updates and availability</h3><p>We may release, change or stop supporting versions of Sift at any time. The launcher checks for a newer release when opened and installs it if you accept.</p>
+<h3>9. Updates and availability</h3><p>We may release, change or stop supporting versions of Sift at any time. Newer releases are required. Sift checks at launch and while open. After installing an update, it restarts to load the new version.</p>
 <h3>10. Trademarks</h3><p>Sift is independent and is not affiliated with or endorsed by Microsoft, Google, DuckDuckGo, Brave, Bing or any other company named on this site. Their names belong to their owners.</p>
 <h3>11. Changes to these terms</h3><p>We may update these terms. The date at the top shows the latest version. Continuing to use Sift after a change means you accept it.</p>
 <h3>12. Governing law</h3><p>These terms are governed by the laws of the <b>United Kingdom</b>.</p>
@@ -100,4 +101,4 @@ for(let j=-8;j<=8;j++){const la=j*Math.PI/18;line(u=>P(la,t+u*Math.PI*2),120)}
 x.stroke();x.beginPath();x.arc(S/2,S/2,R,0,7);x.lineWidth=S/160;x.stroke()}
 function loop(n){if(n-last>33){t+=.006;last=n;draw()}requestAnimationFrame(loop)}
 draw();if(!rm)requestAnimationFrame(loop);
-</script></body></html>
+</script><script src="download.js"></script></body></html>

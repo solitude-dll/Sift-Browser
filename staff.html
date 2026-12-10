@@ -16,7 +16,7 @@ button:disabled{opacity:.55;cursor:wait}button.secondary{background:transparent;
 <section id="desk" hidden><p id="latest"></p><form id="publish"><label>New version<input id="version" placeholder="0.2.1" required pattern="(0|[1-9][0-9]{0,3})(\.(0|[1-9][0-9]{0,3})){2}"></label>
 <label>Windows x64 browser executable<input id="binary" type="file" required accept=".exe"></label>
 <label>Release notes <small>(optional)</small><textarea id="notes" rows="3" maxlength="1500"></textarea></label>
-<button>Publish update</button></form><p>People using the Sift launcher will see an update prompt the next time they open it.</p></section>
+<button>Publish update</button></form><p>Publishing also updates the website download. New launchers install this release before browsing and check for it while open.</p></section>
 <p id="status" role="status" aria-live="polite"></p></main>
 <script>
 'use strict';
@@ -47,6 +47,6 @@ el('publish').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySele
  const path='/storage/v1/object/sift-releases/'+digest+'.exe';
  try{await request(path,{method:'POST',body:f,headers:{'Content-Type':'application/octet-stream','x-upsert':'false'}})}catch(err){if(!/already exists|duplicate/i.test(err.message))throw err}
  await request('/rest/v1/sift_releases',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({version,sha256:digest,bytes:f.size,notes:el('notes').value.trim()})});
- el('latest').textContent='Current release · '+version;e.target.reset();status('Sift '+version+' is published.')
+ el('latest').textContent='Current release · '+version;e.target.reset();status('Sift '+version+' is published to the website and update feed.')
  }catch(err){status(err.message)}finally{btn.disabled=false}};
 </script></body></html>
